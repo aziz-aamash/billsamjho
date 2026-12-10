@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+  --color-ink: #0f172a;
+  --color-bolt: #facc15;
+  --color-bolt-deep: #eab308;
+  --color-leaf: #047857;
+}
+
+html,
+body {
+  background: #f8fafc;
+  color: var(--color-ink);
+}
+
+.urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
