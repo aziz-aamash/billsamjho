@@ -9,9 +9,14 @@ const LANG_NAME: Record<Lang, string> = {
   roman: 'Roman Urdu (Urdu written in English letters, like a WhatsApp message)',
 }
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash'
-const ENDPOINT = (model: string) =>
-  `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
+export const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash'
+
+// AI Studio keys ("AIza...") use the Gemini API; Vertex AI express-mode keys ("AQ....") use Vertex AI.
+export function endpointFor(key: string, model: string) {
+  return key.startsWith('AQ.')
+    ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent`
+    : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
+}
 
 export class ApiError extends Error {
   status: number
@@ -99,13 +104,23 @@ async function callGemini(body: unknown): Promise<string> {
   const key = process.env.GEMINI_API_KEY
   if (!key) throw new ApiError(500, 'The server is missing GEMINI_API_KEY.')
 
-  const res = await fetch(ENDPOINT(MODEL), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify(body),
-  })
+  const started = Date.now()
+  let res: Response
+  try {
+    res = await fetch(endpointFor(key, MODEL), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(50_000),
+    })
+  } catch (e) {
+    console.error('[gemini] request failed after', Date.now() - started, 'ms', e)
+    throw new ApiError(504, 'The AI took too long to answer. Please try again.')
+  }
   const data: any = await res.json().catch(() => ({}))
+  console.log('[gemini]', MODEL, res.status, Date.now() - started, 'ms')
   if (!res.ok) {
+    console.error('[gemini] error body', JSON.stringify(data).slice(0, 500))
     const msg = data?.error?.message || `Gemini request failed (${res.status})`
     throw new ApiError(res.status === 429 ? 429 : 502, msg)
   }
