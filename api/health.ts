@@ -9,7 +9,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const info: Record<string, unknown> = {
     model: MODEL,
     hasKey: Boolean(key),
-    keyType: key.startsWith('AQ.') ? 'vertex-express' : key.startsWith('AIza') ? 'ai-studio' : key ? 'unknown' : 'none',
+    keyType: key ? 'set' : 'none',
   }
   if (!key) return res.status(500).json(info)
   const started = Date.now()
