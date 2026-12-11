@@ -4,7 +4,7 @@ import { MODEL, endpointFor } from './_lib/core.js'
 export const config = { maxDuration: 30 }
 
 // Quick check that the AI key and model work. Never returns the key itself.
-export default async function handler(_req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   const key = process.env.GEMINI_API_KEY || ''
   const info: Record<string, unknown> = {
     model: MODEL,
@@ -14,7 +14,9 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
   if (!key) return res.status(500).json(info)
   const started = Date.now()
   try {
-    const r = await fetch(endpointFor(key, MODEL), {
+    const api = req.query.api === 'gemini' || req.query.api === 'vertex' ? (req.query.api as string) : undefined
+    info.api = api ?? 'auto'
+    const r = await fetch(endpointFor(key, MODEL, api), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with the word OK.' }] }] }),
