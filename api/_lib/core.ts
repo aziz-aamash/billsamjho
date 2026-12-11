@@ -38,6 +38,7 @@ Rules:
 - Do not quote tariff rates, tax percentages or government rules unless they are printed on this bill. If you mention a general rule, say it "usually" applies and suggest confirming with the company.
 - Flag things worth checking, for example: units above 200 (households usually lose "protected" status and move to a higher rate), income tax or extra tax lines (often removable for people on FBR's Active Taxpayer List), arrears or deferred amounts, late payment surcharge, fuel price adjustment (FPA/FCA) or quarterly adjustments, units that do not match present minus previous reading, readings marked estimated/defective/detection, and usage much higher than the same month last year in the bill's history table.
 - Saving tips must be specific to this bill's usage (for example how many units they are above or below 200), practical in a Pakistani home, and short.
+- Privacy: never copy personal details into any field: no names, addresses, reference numbers, consumer IDs, meter numbers or phone numbers. They are not needed to explain the bill.
 - Be honest about uncertainty. If the image is not an electricity bill, set isElectricityBill to false and explain in readabilityNote.`
 
 // Gemini responseSchema (OpenAPI subset)
@@ -46,8 +47,6 @@ const BILL_SCHEMA = {
   properties: {
     isElectricityBill: { type: 'boolean' },
     company: { type: 'string', nullable: true },
-    consumerName: { type: 'string', nullable: true },
-    referenceNo: { type: 'string', nullable: true },
     billMonth: { type: 'string', nullable: true },
     dueDate: { type: 'string', nullable: true },
     tariff: { type: 'string', nullable: true },
