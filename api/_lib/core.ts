@@ -11,10 +11,9 @@ const LANG_NAME: Record<Lang, string> = {
 
 export const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash'
 
-// AI Studio keys ("AIza...") use the Gemini API; Vertex AI express-mode keys ("AQ....") use Vertex AI.
-export function endpointFor(key: string, model: string, api = process.env.GEMINI_API_TYPE) {
-  const vertex = api ? api === 'vertex' : key.startsWith('AQ.')
-  return vertex
+// Gemini API by default; set GEMINI_API_TYPE=vertex to use a Vertex AI express-mode key instead.
+export function endpointFor(_key: string, model: string, api = process.env.GEMINI_API_TYPE) {
+  return api === 'vertex'
     ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent`
     : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
 }
