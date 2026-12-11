@@ -127,6 +127,7 @@ export default function App() {
                   <div className="mb-2 text-4xl">📷</div>
                   <p className="font-semibold">Take a photo or upload your bill</p>
                   <p className="mt-1 text-sm text-slate-500">Front side of the bill, flat and in good light</p>
+                  <p className="mt-2 text-xs text-slate-400">Tip: cover your name and reference number. BillSamjho doesn't need them.</p>
                 </div>
               )}
               <input
@@ -184,8 +185,8 @@ export default function App() {
           {result && <Results bill={result} lang={resultLang} isSample={isSample} />}
         </div>
 
-        <section className="mt-20 grid gap-4 md:grid-cols-3">
-          <h2 className="text-2xl font-extrabold md:col-span-3">How it works &amp; privacy</h2>
+        <section className="mt-20 grid gap-4 md:grid-cols-2">
+          <h2 className="text-2xl font-extrabold md:col-span-2">How it works &amp; privacy</h2>
           {[
             [
               '1. Read',
@@ -197,7 +198,11 @@ export default function App() {
             ],
             [
               '3. Explain',
-              'You get plain-language explanations in English, Urdu or Roman Urdu, alerts worth checking, and tips based on your own usage. Photos are not stored and there is no database.',
+              'You get plain-language explanations in English, Urdu or Roman Urdu, alerts worth checking, and tips based on your own usage.',
+            ],
+            [
+              'Your privacy',
+              'BillSamjho never reads out or keeps your name, address, reference number or meter number, and has no database. The photo is processed by Google Gemini only to read it. You can cover personal details before taking the photo.',
             ],
           ].map(([title, text]) => (
             <div key={title} className="rounded-2xl border border-slate-200 bg-white p-5">
@@ -205,7 +210,7 @@ export default function App() {
               <p className="mt-1 text-slate-600">{text}</p>
             </div>
           ))}
-          <p className="text-sm text-slate-500 md:col-span-3">
+          <p className="text-sm text-slate-500 md:col-span-2">
             Limits: AI can misread blurry photos, and electricity rules change often. BillSamjho is a guide, not an official statement from your
             electricity company.
           </p>

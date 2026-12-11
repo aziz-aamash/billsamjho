@@ -25,8 +25,6 @@ export interface Alert {
 export interface BillResult {
   isElectricityBill: boolean
   company?: string | null
-  consumerName?: string | null
-  referenceNo?: string | null
   billMonth?: string | null
   dueDate?: string | null
   tariff?: string | null

@@ -5,8 +5,6 @@ import type { BillResult } from './types'
 export const SAMPLE_BILL: BillResult = {
   isElectricityBill: true,
   company: 'MEPCO (sample)',
-  consumerName: 'Sample Consumer',
-  referenceNo: '00 00000 0000000 U',
   billMonth: 'Oct 2026',
   dueDate: '24 Oct 2026',
   tariff: 'A-1a (Residential)',
