@@ -184,7 +184,7 @@ export async function askAboutBill(input: { bill?: unknown; question?: string; l
         {
           text: `${SYSTEM_PROMPT}
 
-You are now answering a follow-up question about a bill that was already read. The bill data is JSON below. Base your answer on it. If the answer is not in the data, say so and suggest what to check or who to ask (the company's helpline or the nearest customer service centre). Answer in ${LANG_NAME[lang]}, in at most 120 words, with no markdown headings.
+You are now answering a follow-up question about a bill that was already read. The bill data is JSON below. Base your answer on it. If the answer is not in the data, say so and suggest what to check or who to ask (the company's helpline or the nearest customer service centre). Answer in ${LANG_NAME[lang]}, in at most 120 words, as plain text without markdown.
 
 BILL DATA:
 ${bill}`,
