@@ -32,6 +32,9 @@ Bills can come from any distribution company: MEPCO, LESCO, IESCO, FESCO, GEPCO,
 Rules:
 - Read the bill image carefully. Only report values that are printed on the bill. Never invent or estimate numbers. If a value is missing or unreadable, use null.
 - Explain every charge line in plain words for someone with no technical background: what it is and why it is on the bill.
+- The charges list must contain only individual components that add up to the amount payable. Do NOT list subtotal or total lines (for example "Total Electricity Charges" when its parts are also listed, "Net Charges", "Current Bill", "Grand Total", "Payable Within Due Date"). If only a total is printed for a group, list that one line instead of its parts.
+- Subsidies, relief, rebates and credits reduce the bill: give them a negative amount and category "credit".
+- In the history table, copy each month's units exactly as printed. Months are usually printed like "NOV 26" meaning November 2026. If a value is unreadable, use null instead of guessing.
 - Do not quote tariff rates, tax percentages or government rules unless they are printed on this bill. If you mention a general rule, say it "usually" applies and suggest confirming with the company.
 - Flag things worth checking, for example: units above 200 (households usually lose "protected" status and move to a higher rate), income tax or extra tax lines (often removable for people on FBR's Active Taxpayer List), arrears or deferred amounts, late payment surcharge, fuel price adjustment (FPA/FCA) or quarterly adjustments, units that do not match present minus previous reading, readings marked estimated/defective/detection, and usage much higher than the same month last year in the bill's history table.
 - Saving tips must be specific to this bill's usage (for example how many units they are above or below 200), practical in a Pakistani home, and short.
@@ -61,8 +64,8 @@ const BILL_SCHEMA = {
         type: 'object',
         properties: {
           name: { type: 'string', description: 'Charge name as printed, plus a short plain name' },
-          amount: { type: 'number' },
-          category: { type: 'string', enum: ['energy', 'adjustment', 'tax', 'fixed', 'arrears', 'other'] },
+          amount: { type: 'number', description: 'Negative for subsidies and credits' },
+          category: { type: 'string', enum: ['energy', 'adjustment', 'tax', 'fixed', 'arrears', 'credit', 'other'] },
           explanation: { type: 'string' },
           flag: { type: 'string', enum: ['none', 'check'] },
         },
