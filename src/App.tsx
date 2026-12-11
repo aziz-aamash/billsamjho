@@ -183,6 +183,33 @@ export default function App() {
         <div ref={resultsRef} className="scroll-mt-6">
           {result && <Results bill={result} lang={resultLang} isSample={isSample} />}
         </div>
+
+        <section className="mt-20 grid gap-4 md:grid-cols-3">
+          <h2 className="text-2xl font-extrabold md:col-span-3">How it works &amp; privacy</h2>
+          {[
+            [
+              '1. Read',
+              'Your photo is shrunk in your browser and sent to Google Gemini, which reads the bill into structured data: every charge, your meter readings and your usage history.',
+            ],
+            [
+              '2. Check',
+              'The AI is told to report only numbers printed on the bill, never to invent tariff rates, and to say when something is unreadable. Totals and subsidies are handled separately so nothing is counted twice.',
+            ],
+            [
+              '3. Explain',
+              'You get plain-language explanations in English, Urdu or Roman Urdu, alerts worth checking, and tips based on your own usage. Photos are not stored and there is no database.',
+            ],
+          ].map(([title, text]) => (
+            <div key={title} className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 className="font-bold">{title}</h3>
+              <p className="mt-1 text-slate-600">{text}</p>
+            </div>
+          ))}
+          <p className="text-sm text-slate-500 md:col-span-3">
+            Limits: AI can misread blurry photos, and electricity rules change often. BillSamjho is a guide, not an official statement from your
+            electricity company.
+          </p>
+        </section>
       </main>
 
       <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">

@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'ur' | 'roman'
 
-export type Category = 'energy' | 'adjustment' | 'tax' | 'fixed' | 'arrears' | 'other'
+export type Category = 'energy' | 'adjustment' | 'tax' | 'fixed' | 'arrears' | 'credit' | 'other'
 
 export interface Charge {
   name: string

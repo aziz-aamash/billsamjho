@@ -8,6 +8,7 @@ const CAT: Record<Category, { label: string; color: string }> = {
   tax: { label: 'Taxes', color: '#f87171' },
   fixed: { label: 'Fixed charges', color: '#a78bfa' },
   arrears: { label: 'Arrears / past dues', color: '#ef4444' },
+  credit: { label: 'Subsidy / credit', color: '#10b981' },
   other: { label: 'Other', color: '#94a3b8' },
 }
 
@@ -39,12 +40,21 @@ export default function Results({ bill, lang, isSample }: { bill: BillResult; la
     )
   }
 
-  const charges = bill.charges.filter((c) => c.amount > 0)
-  const chargesTotal = charges.reduce((s, c) => s + c.amount, 0) || 1
+  // Credits (subsidies) show as negative lines; the share bar only counts what you pay for.
+  const charges = bill.charges
+    .filter((c) => c.amount !== 0)
+    .map((c) => (c.category === 'credit' ? { ...c, amount: -Math.abs(c.amount) } : c))
+  const costs = charges.filter((c) => c.amount > 0 && c.category !== 'credit')
+  const chargesTotal = costs.reduce((s, c) => s + c.amount, 0) || 1
   const byCat = Object.entries(
-    charges.reduce<Record<string, number>>((acc, c) => ({ ...acc, [c.category]: (acc[c.category] || 0) + c.amount }), {}),
+    costs.reduce<Record<string, number>>((acc, c) => ({ ...acc, [c.category]: (acc[c.category] || 0) + c.amount }), {}),
   ).sort((a, b) => b[1] - a[1]) as [Category, number][]
-  const history = bill.history.filter((h) => h.units != null)
+  const credits = charges.filter((c) => c.amount < 0).reduce((s, c) => s + c.amount, 0)
+  // Drop history values that are clearly misread (far outside this home's normal range).
+  const rawHistory = bill.history.filter((h) => h.units != null && (h.units as number) >= 0)
+  const sorted = rawHistory.map((h) => h.units as number).sort((a, b) => a - b)
+  const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0
+  const history = rawHistory.filter((h) => !median || (h.units as number) <= Math.max(median * 6, 1500))
   const maxUnits = Math.max(200, ...history.map((h) => h.units || 0))
 
   return (
@@ -101,6 +111,11 @@ export default function Results({ bill, lang, isSample }: { bill: BillResult; la
             </span>
           ))}
         </div>
+        {credits < 0 && (
+          <p className="mt-3 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800">
+            Subsidies and credits saved you {rs(-credits)} this month.
+          </p>
+        )}
 
         <ul className="mt-6 divide-y divide-slate-100">
           {charges.map((c, i) => (
@@ -113,7 +128,9 @@ export default function Results({ bill, lang, isSample }: { bill: BillResult; la
                     <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">worth checking</span>
                   )}
                 </div>
-                <span className="shrink-0 font-bold tabular-nums">{rs(c.amount)}</span>
+                <span className={`shrink-0 font-bold tabular-nums ${c.amount < 0 ? 'text-emerald-700' : ''}`}>
+                  {c.amount < 0 ? `− ${rs(-c.amount)}` : rs(c.amount)}
+                </span>
               </div>
               <p className={`mt-1 text-slate-600 ${textCls}`} dir={dir}>
                 {c.explanation}
