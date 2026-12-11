@@ -77,7 +77,11 @@ export default function App() {
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
         <div className="flex items-center gap-2">
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-bolt text-lg font-black text-ink shadow-sm">⚡</div>
+          <div className="grid h-9 w-9 place-items-center rounded-xl bg-bolt shadow-sm">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="#0f172a" aria-hidden="true">
+              <path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6L13.5 2z" />
+            </svg>
+          </div>
           <span className="text-lg font-extrabold tracking-tight">BillSamjho</span>
         </div>
         <span className="urdu hidden text-sm text-slate-500 sm:block" dir="rtl">اپنا بجلی کا بل سمجھیں</span>
@@ -167,7 +171,7 @@ export default function App() {
               disabled={!photo || loading}
               className="mt-4 w-full rounded-2xl bg-bolt px-5 py-4 text-lg font-extrabold text-ink shadow-sm transition hover:bg-bolt-deep disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {loading ? STEPS[step] : 'Explain my bill ⚡'}
+              {loading ? STEPS[step] : 'Explain my bill →'}
             </button>
 
             {error && <p className="mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}

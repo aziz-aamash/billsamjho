@@ -255,7 +255,7 @@ function Ask({ bill, lang }: { bill: BillResult; lang: Lang }) {
               {m.q}
             </p>
             <p className={`w-fit max-w-[90%] whitespace-pre-line rounded-2xl bg-slate-100 px-4 py-3 text-slate-800 ${ur ? 'urdu' : ''}`} dir={ur ? 'rtl' : 'ltr'}>
-              {m.a}
+              {m.a.split('**').map((part, j) => (j % 2 ? <strong key={j}>{part}</strong> : part))}
             </p>
           </div>
         ))}
